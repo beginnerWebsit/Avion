@@ -17,8 +17,6 @@ const Home = () => {
       .catch((error) => console.error("Error fetching products", error));
   }, []);
 
-  console.log(products);
-
   return (
     <>
       <Header />
@@ -59,7 +57,7 @@ const Home = () => {
           <div className="flex justify-between wrap gap-5">
             {products.map((product, index) => (
               <Link
-                to={"/"}
+                to={`/catalog/${product.id}`}
                 key={index}
                 className="flex flex-col justify-between gap-3 bg-white rounded shadow-xl p-5"
               >
