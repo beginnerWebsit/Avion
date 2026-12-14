@@ -40,7 +40,7 @@ const Counter = ({ id, product }: CounterProps) => {
   return (
     <div className="bg-[#f9f9f9] py-2 rounded shadow-md">
       <button
-        className="w-10"
+        className="w-[33%]"
         onClick={handleRemoveClick}
         // disabled={quantity == 0}
       >
@@ -48,12 +48,12 @@ const Counter = ({ id, product }: CounterProps) => {
       </button>
       <input
         type="number"
-        className="w-10 text-center"
+        className="w-[33%] text-center"
         value={quantity}
         onChange={handleChange}
       />
       <button
-        className="w-10"
+        className="w-[33%]"
         onClick={handleAddClick}
         disabled={quantity! === 99}
       >
