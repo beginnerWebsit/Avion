@@ -27,8 +27,11 @@ const Cart = () => {
             </p>
           </div>
           <div className="flex flex-col gap-5 overflow-y-auto flex-1 pr-5 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-300 [&::-webkit-scrollbar-thumb]:rounded-full">
-            {cartProducts.map((item) => (
-              <div className="grid grid-cols-4 bg-white rounded shadow-md p-5 relative ">
+            {cartProducts.map((item, index) => (
+              <article
+                className="grid grid-cols-4 bg-white rounded shadow-md p-5 relative "
+                key={index}
+              >
                 <div className="col-span-2 flex ">
                   <div className="max-w-33">
                     <img
@@ -65,7 +68,7 @@ const Cart = () => {
                 >
                   <MdDelete className="w-6 h-6 hover:opacity-70 duration-300 cursor-pointer" />
                 </button>
-              </div>
+              </article>
             ))}
           </div>
           <div className="flex justify-between items-end">
@@ -82,7 +85,10 @@ const Cart = () => {
               <p className="font-normal text-[14px] mb-2 text-right text-[#4e4d93]">
                 Taxes and shipping are calculated at checkout
               </p>
-              <Link to={"/checkout"} className="font-normal text-[16px] bg-[#2a254b] px-12 py-4 text-white hover:opacity-70 duration-300 cursor-pointer">
+              <Link
+                to={"/checkout"}
+                className="font-normal text-[16px] bg-[#2a254b] px-12 py-4 text-white hover:opacity-70 duration-300 cursor-pointer"
+              >
                 Go to checkout
               </Link>
             </div>

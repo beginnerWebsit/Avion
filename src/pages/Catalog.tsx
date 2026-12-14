@@ -20,7 +20,7 @@ const Catalog = () => {
     setLoading(true);
     setError(null);
     axios
-      .get("https://dummyjson.com/products")
+      .get("https://dummyjson.com/products?limit=0")
       .then((response) => setAllProducts(response.data.products))
       .catch((error) => {
         console.error("Error fetching products", error);
@@ -53,10 +53,6 @@ const Catalog = () => {
     );
   }
 
-  const handlePageChange = (page: number) => {
-    if (page > 0 && page <= totalPages) setCurrentPage(page);
-  };
-
   const filteredProducts = allProducts.filter((product) => {
     const filteredSearch = searchQuery
       ? product.title.toLowerCase().includes(searchQuery.toLowerCase())
@@ -77,6 +73,10 @@ const Catalog = () => {
   });
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+
+  const handlePageChange = (page: number) => {
+    if (page > 0 && page <= totalPages) setCurrentPage(page);
+  };
 
   const getPaginationButtons = () => {
     let buttons: number[] = [];

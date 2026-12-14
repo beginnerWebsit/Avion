@@ -20,7 +20,7 @@ const ProductPage = () => {
     axios
       .get<IProductPage>(`https://dummyjson.com/products/${id}`)
       .then((response) => setProduct(response.data))
-      .then((error) => console.error(`Error fetching product`, error));
+      .catch((error) => console.error(`Error fetching product`, error));
     window.scrollTo({
       top: 0,
       behavior: "smooth",

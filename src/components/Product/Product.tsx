@@ -23,8 +23,6 @@ const Product = ({
     }
   };
 
-  console.log(cartProducts);
-
   return (
     <article className="bg-[#f9f9f9] rounded shadow-xl p-5 h-82  w-70 text-[16px]">
       <Link to={`/catalog/${id}`}>
@@ -50,7 +48,9 @@ const Product = ({
         onClick={() => handleClick(id)}
       >
         {cartProducts.find((item) => item.id === id) ? (
-          <Link className="w-full h-full" to={"/cart"}>Go to cart</Link>
+          <Link className="w-full h-full" to={"/cart"}>
+            Go to cart
+          </Link>
         ) : (
           "Add to cart"
         )}

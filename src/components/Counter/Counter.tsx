@@ -35,8 +35,6 @@ const Counter = ({ id, product }: CounterProps) => {
     }
   };
 
-  console.log(cartProducts);
-
   return (
     <div className="bg-[#f9f9f9] py-2 rounded shadow-md">
       <button

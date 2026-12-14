@@ -27,7 +27,7 @@ const MiniCart = ({ setIsCartOpen }: IMiniCartProps) => {
         cartProducts.map((item, index) => (
           <article
             key={index}
-            className="border border-[#f9f9f9] m-5 bg-white rounded shadow-lg p-5 flex justify-between items-center gap-20 relative"
+            className="border border-[#f9f9f9] m-5 mb-0 bg-white rounded shadow-lg p-5 flex justify-between items-center gap-20 relative"
           >
             <div className="flex gap-2 items-center">
               <div className="w-13 h-13">
