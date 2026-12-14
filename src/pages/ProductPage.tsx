@@ -5,11 +5,16 @@ import axios from "axios";
 import { Link, useParams } from "react-router";
 import type { IProductPage } from "../types/ProductPage.types";
 import Counter from "../components/Counter/Counter";
+import { useCart } from "../components/context/CartContext";
 
 const ProductPage = () => {
   const { id } = useParams();
-  const [count, setCount] = useState(0);
+  const { cartProducts, addToCart } = useCart();
+  const item = cartProducts.find((item) => item.id === +id!);
+  const quantity = item ? item.quantity : 0;
   const [product, setProduct] = useState<IProductPage | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     axios
@@ -25,6 +30,8 @@ const ProductPage = () => {
   const [products, setProducts] = useState<any[]>([]);
 
   useEffect(() => {
+    setLoading(true);
+    setError(null);
     axios
       .get(" https://dummyjson.com/products")
       .then((response) =>
@@ -32,18 +39,42 @@ const ProductPage = () => {
           response.data.products.sort(() => 0.5 - Math.random()).slice(0, 4),
         ),
       )
-      .catch((error) => console.error("Error fetching products", error));
+      .catch((error) => {
+        console.error("Error fetching products", error);
+        setError("Не удалось загрузить товар. Пожалуйста, попробуйте позже");
+      })
+      .finally(() => setLoading(false));
   }, [id]);
 
   const handleClick = () => {
-    if (!count) {
-      setCount(count + 1);
-    }
-
-    if (count) {
-      setCount(0);
+    if (quantity === 0) {
+      addToCart(product!);
     }
   };
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-64">
+        <p className="text-xl text-gray-500 animate-pulse ">
+          Загрузка товара...
+        </p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex flex-col justify-center items-center h-64 text-red-500">
+        <p className="text-xl mb-4">{error}</p>
+        <button
+          onClick={() => window.location.reload()}
+          className="px-4 py-2 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600 duration-300 cursor-pointer"
+        >
+          Попробовать снова
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white">
@@ -73,17 +104,21 @@ const ProductPage = () => {
               </div>
               <div>
                 <h2 className="font-normal text-[16px] text-[#2a254b] mb-4">
-                  Quantitity
+                  Quantity
                 </h2>
                 <div className="w-30 h-12 bg-white text-black flex justify-between items-center">
-                  <Counter count={count} setCount={setCount} />
+                  {product && <Counter id={product.id} product={product!} />}
                 </div>
               </div>
               <button
                 className="flex justify-center items-center gap-2.5 bg-[#2a254b] px-8 py-4 border text-white w-full cursor-pointer hover:opacity-70 duration-300"
                 onClick={handleClick}
               >
-                {count ? "Remove from cart" : "Add to cart"}
+                {quantity ? (
+                  <Link to={"/cart"}>Go to cart</Link>
+                ) : (
+                  "Add to cart"
+                )}
               </button>
             </div>
           </div>

@@ -3,7 +3,7 @@ export interface IProduct {
   title: string;
   price: number;
   rating: number;
-  thumbnail: string;
+  thumbnail?: string;
   category?: string;
   description?: string;
   images?: string[];

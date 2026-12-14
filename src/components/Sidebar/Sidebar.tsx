@@ -58,14 +58,14 @@ const Sidebar = ({ setCurrentPage }: ISidebarProps) => {
     setCurrentPage(1);
     setSelectedMaxPrice(+e.target.value);
 
-    if (+e.target.value === 0) setSelectedMaxPrice(2 ^ 123);
+    if (+e.target.value === 0) setSelectedMaxPrice(2 ** 123);
   };
 
   const handleResetClick = () => {
     setSearchQuery("");
     setSelectedCategory("");
     setSelectedMinPrice(0);
-    setSelectedMaxPrice(2 ^ 123);
+    setSelectedMaxPrice(2 ** 123);
   };
 
   return (
@@ -116,7 +116,7 @@ const Sidebar = ({ setCurrentPage }: ISidebarProps) => {
                   type="number"
                   className="px-4 py-2 bg-[#c1c1c1] w-20 rounded-lg"
                   placeholder="Max"
-                  value={selectedMaxPrice != (2 ^ 123) ? selectedMaxPrice : ""}
+                  value={selectedMaxPrice != 2 ** 123 ? selectedMaxPrice : ""}
                   onChange={handleChangeMaxPrice}
                 />
               </div>

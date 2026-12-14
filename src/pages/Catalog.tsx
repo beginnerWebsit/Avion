@@ -10,9 +10,73 @@ import Footer from "../components/layout/Footer/Footer";
 const Catalog = () => {
   const [allProducts, setAllProducts] = useState<IProduct[] | []>([]);
   const [currentPage, setCurrentPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const itemsPerPage = 8;
   const { searchQuery, selectedCategory, selectedMinPrice, selectedMaxPrice } =
     useFilter();
+
+  useEffect(() => {
+    setLoading(true);
+    setError(null);
+    axios
+      .get("https://dummyjson.com/products")
+      .then((response) => setAllProducts(response.data.products))
+      .catch((error) => {
+        console.error("Error fetching products", error);
+        setError("Не удалось загрузить каталог. Пожалуйста, попробуйте позже");
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-64">
+        <p className="text-xl text-gray-500 animate-pulse ">
+          Загрузка товаров...
+        </p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex flex-col justify-center items-center h-64 text-red-500">
+        <p className="text-xl mb-4">{error}</p>
+        <button
+          onClick={() => window.location.reload()}
+          className="px-4 py-2 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600 duration-300 cursor-pointer"
+        >
+          Попробовать снова
+        </button>
+      </div>
+    );
+  }
+
+  const handlePageChange = (page: number) => {
+    if (page > 0 && page <= totalPages) setCurrentPage(page);
+  };
+
+  const filteredProducts = allProducts.filter((product) => {
+    const filteredSearch = searchQuery
+      ? product.title.toLowerCase().includes(searchQuery.toLowerCase())
+      : true;
+    const filteredCategory = selectedCategory
+      ? product.category === selectedCategory
+      : true;
+    const filteredMinPrice = selectedMinPrice
+      ? product.price >= selectedMinPrice
+      : true;
+    const filteredMaxPrice = selectedMaxPrice
+      ? product.price <= selectedMaxPrice
+      : true;
+
+    return (
+      filteredSearch && filteredCategory && filteredMinPrice && filteredMaxPrice
+    );
+  });
+
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
 
   const getPaginationButtons = () => {
     let buttons: number[] = [];
@@ -24,39 +88,6 @@ const Catalog = () => {
     }
     return buttons;
   };
-
-  useEffect(() => {
-    axios
-      .get("https://dummyjson.com/products")
-      .then((response) => setAllProducts(response.data.products))
-      .catch((error) => console.error("Error fetching products", error));
-  }, []);
-
-  const handlePageChange = (page: number) => {
-    if (page > 0 && page <= totalPages) setCurrentPage(page);
-  };
-
-  const filteredProducts = allProducts.filter((product) => {
-    if (searchQuery) {
-      return product.title.toLowerCase().includes(searchQuery.toLowerCase());
-    }
-
-    if (selectedCategory) {
-      return product.category === selectedCategory;
-    }
-
-    if (selectedMinPrice !== 0) {
-      return product.price >= selectedMinPrice;
-    }
-
-    if (selectedMaxPrice !== 10000) {
-      return product.price <= selectedMaxPrice;
-    }
-
-    return true;
-  });
-
-  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
 
   return (
     <div className="h-screen flex flex-col bg-white">
@@ -74,6 +105,7 @@ const Catalog = () => {
                 price={product.price}
                 rating={product.rating}
                 thumbnail={product.thumbnail}
+                product={product}
               />
             ))}
         </div>

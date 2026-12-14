@@ -9,7 +9,7 @@ export const FilterProvider: React.FC<{ children: ReactNode }> = ({
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("");
   const [selectedMinPrice, setSelectedMinPrice] = useState<number>(0);
-  const [selectedMaxPrice, setSelectedMaxPrice] = useState<number>(2^123);
+  const [selectedMaxPrice, setSelectedMaxPrice] = useState<number>(2 ** 123);
 
   return (
     <FilterContext.Provider
@@ -21,7 +21,7 @@ export const FilterProvider: React.FC<{ children: ReactNode }> = ({
         selectedMinPrice,
         setSelectedMinPrice,
         selectedMaxPrice,
-        setSelectedMaxPrice
+        setSelectedMaxPrice,
       }}
     >
       {children}
